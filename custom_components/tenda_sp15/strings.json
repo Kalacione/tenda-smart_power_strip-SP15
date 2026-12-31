@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "Connect to Tenda SP15",
-        "description": "Enter the local IP address of your Tenda SP15 smart power strip.",
+        "description": "Enter the local IP address or hostname of your Tenda SP15 smart power strip.",
         "data": {
-          "host": "IP Address",
+          "host": "IP address or hostname",
           "name": "Device Name (empty: name set in the Tenda app)"
         }
       }
@@ -15,7 +15,7 @@
       "invalid_response": "Device responded, but did not return expected sub_device data."
     },
     "abort": {
-      "already_configured": "This Tenda SP15 IP address is already configured."
+      "already_configured": "This Tenda SP15 address is already configured."
     }
   }
 }

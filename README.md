@@ -39,5 +39,5 @@ A local-polling Home Assistant integration for the **Tenda Beli SP15** smart Wi-
 
 1. In Home Assistant, go to **Settings > Devices & Services**.
 2. Click **+ Add Integration** and search for **Tenda SP15**.
-3. Enter the reserved **IP Address** of your power strip and an optional **Device Name**.
+3. Enter the reserved **IP address or hostname** of your power strip and an optional **Device Name**.
 4. Click **Submit**.
