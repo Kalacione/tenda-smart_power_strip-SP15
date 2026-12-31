@@ -56,6 +56,8 @@ class TendaSP15Coordinator(DataUpdateCoordinator[dict[str, bool]]):
                     mark = str(item.get("mark") or "").strip()
                     if mark:
                         self.labels[dev_name] = mark
+                    else:
+                        self.labels.pop(dev_name, None)
 
             return states
 
