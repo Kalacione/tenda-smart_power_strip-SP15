@@ -6,7 +6,7 @@
         "description": "Enter the local IP address of your Tenda SP15 smart power strip.",
         "data": {
           "host": "IP Address",
-          "name": "Device Name"
+          "name": "Device Name (empty: name set in the Tenda app)"
         }
       }
     },

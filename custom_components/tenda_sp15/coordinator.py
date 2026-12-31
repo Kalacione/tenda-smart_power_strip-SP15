@@ -33,6 +33,8 @@ class TendaSP15Coordinator(DataUpdateCoordinator[dict[str, bool]]):
         self.device_name = name
         self.base_url = f"http://{host}:{DEFAULT_PORT}"
         self.session = async_get_clientsession(hass)
+        # Outlet names set in the Tenda app ("mark"), by dev_name
+        self.labels: dict[str, str] = {}
 
     async def _async_update_data(self) -> dict[str, bool]:
         """Fetch state of all sub-devices from /getSta."""
@@ -51,6 +53,9 @@ class TendaSP15Coordinator(DataUpdateCoordinator[dict[str, bool]]):
                 dev_name = item.get("dev_name")
                 if dev_name:
                     states[dev_name] = item.get("status") == 1
+                    mark = str(item.get("mark") or "").strip()
+                    if mark:
+                        self.labels[dev_name] = mark
 
             return states
 

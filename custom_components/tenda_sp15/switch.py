@@ -45,7 +45,7 @@ class TendaSP15Switch(CoordinatorEntity[TendaSP15Coordinator], SwitchEntity):
         """Initialize the switch."""
         super().__init__(coordinator)
         self._dev_name = dev_name
-        self._attr_name = label
+        self._default_name = label
         self._attr_unique_id = f"{coordinator.host}_{dev_name.lower()}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.host)},
@@ -53,6 +53,11 @@ class TendaSP15Switch(CoordinatorEntity[TendaSP15Coordinator], SwitchEntity):
             manufacturer="Tenda",
             model="Beli SP15",
         )
+
+    @property
+    def name(self) -> str:
+        """Return the name set in the Tenda app, or the default label."""
+        return self.coordinator.labels.get(self._dev_name, self._default_name)
 
     @property
     def is_on(self) -> bool | None:

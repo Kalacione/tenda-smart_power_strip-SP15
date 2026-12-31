@@ -28,7 +28,7 @@ class TendaSP15ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             host = user_input[CONF_HOST].strip()
-            name = user_input[CONF_NAME].strip()
+            name = user_input.get(CONF_NAME, "").strip()
 
             await self.async_set_unique_id(host)
             self._abort_if_unique_id_configured()
@@ -43,6 +43,8 @@ class TendaSP15ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 if "sub_device" not in data.get("data", {}):
                     errors["base"] = "invalid_response"
                 else:
+                    # No name given: use the one set in the Tenda app ("nick")
+                    name = name or str(data["data"].get("nick") or "").strip() or "Tenda SP15"
                     return self.async_create_entry(
                         title=name,
                         data={CONF_HOST: host, CONF_NAME: name},
@@ -53,7 +55,7 @@ class TendaSP15ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         schema = vol.Schema(
             {
                 vol.Required(CONF_HOST): str,
-                vol.Optional(CONF_NAME, default="Tenda SP15"): str,
+                vol.Optional(CONF_NAME): str,
             }
         )
 
